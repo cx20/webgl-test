@@ -71,7 +71,7 @@ let angle = 0;
 let mesh = null;
 
 runRenderLoop(engine, () => {
-  if (!isEffectReady(engine, effect)) return;
+  if (!isEffectReady(effect)) return;
 
   if (!mesh) {
     mesh = createMeshVao(engine, [
@@ -96,8 +96,8 @@ runRenderLoop(engine, () => {
   mat4.multiply(worldViewProjection, view, world);
   mat4.multiply(worldViewProjection, projection, worldViewProjection);
 
-  useEffect(engine, effect);
-  setEffectMatrix(engine, effect, "worldViewProjection", worldViewProjection);
-  setEffectTexture(engine, effect, "texture_", texture);
-  drawMesh(engine, mesh);
+  useEffect(effect);
+  setEffectMatrix(effect, "worldViewProjection", worldViewProjection);
+  setEffectTexture(effect, "texture_", texture);
+  drawMesh(mesh);
 });
