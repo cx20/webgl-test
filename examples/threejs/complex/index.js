@@ -25,7 +25,8 @@ let modelInfoSet = [
 }];
 
 let mixers = [];
-let clock = new THREE.Clock();
+let timer = new THREE.Timer();
+timer.connect(document);
 let scene;
 let camera;
 let renderer;
@@ -219,8 +220,9 @@ function getEnvMap() {
     return envMap;
 }
 
-function animate() {
-    let delta = clock.getDelta();
+function animate(timestamp) {
+    timer.update(timestamp);
+    let delta = timer.getDelta();
     if (mixers.length > 0) {
         for (let i = 0; i < mixers.length; i++) {
             let mixer = mixers[i];
