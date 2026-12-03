@@ -34,7 +34,7 @@ let mesh = null;
 
 runRenderLoop(engine, () => {
   // The effect compiles asynchronously; wait until it is ready.
-  if (!isEffectReady(engine, effect)) return;
+  if (!isEffectReady(effect)) return;
 
   // The mesh VAO needs a ready effect to resolve attribute locations.
   if (!mesh) {
@@ -49,6 +49,6 @@ runRenderLoop(engine, () => {
   setViewport(engine);
   clearEngine(engine, { color: { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, depth: true });
 
-  useEffect(engine, effect);
-  drawMesh(engine, mesh);
+  useEffect(effect);
+  drawMesh(mesh);
 });

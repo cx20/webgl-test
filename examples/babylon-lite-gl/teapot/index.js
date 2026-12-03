@@ -53,7 +53,7 @@ fetch("../../../assets/json/teapot.json")
     indexCount = data.indices.length;
 
     const build = () => {
-      if (!isEffectReady(engine, effect)) {
+      if (!isEffectReady(effect)) {
         requestAnimationFrame(build);
         return;
       }
@@ -71,7 +71,7 @@ runRenderLoop(engine, () => {
   setViewport(engine);
   clearEngine(engine, { color: { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, depth: true });
 
-  if (!mesh || !isEffectReady(engine, effect)) return;
+  if (!mesh || !isEffectReady(effect)) return;
 
   const aspect = canvas.width / canvas.height;
   mat4.perspective(projection, 0.8, aspect, 1.0, 1000.0);
@@ -83,9 +83,9 @@ runRenderLoop(engine, () => {
   mat4.multiply(worldViewProjection, view, world);
   mat4.multiply(worldViewProjection, projection, worldViewProjection);
 
-  useEffect(engine, effect);
-  setEffectMatrix(engine, effect, "worldViewProjection", worldViewProjection);
-  setEffectMatrix(engine, effect, "world", world);
-  setEffectTexture(engine, effect, "texture_", texture);
-  drawMesh(engine, mesh);
+  useEffect(effect);
+  setEffectMatrix(effect, "worldViewProjection", worldViewProjection);
+  setEffectMatrix(effect, "world", world);
+  setEffectTexture(effect, "texture_", texture);
+  drawMesh(mesh);
 });
