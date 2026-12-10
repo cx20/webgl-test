@@ -27,7 +27,7 @@ c.height = window.innerHeight;
 
 const load = async function () {
   const engine = await Rn.Engine.init({
-    approach: Rn.ProcessApproach.WebGL2,
+    backend: Rn.RenderBackend.WebGL2,
     canvas: c,
   });
 
